@@ -1,0 +1,103 @@
+body {
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  color: #222;
+  background: #fff;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.story-header {
+  padding: 3rem 0 1.5rem;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 2rem;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #c8102e;
+  margin-bottom: 0.5rem;
+}
+
+.headline {
+  font-family: "Merriweather", Georgia, serif;
+  font-weight: 900;
+  font-size: 2.6rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.byline {
+  font-family: "Merriweather", Georgia, serif;
+  font-style: italic;
+  margin-bottom: 0.2rem;
+}
+
+.dateline {
+  color: #666;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.section-title {
+  font-family: "Merriweather", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  margin: 2.5rem 0 1rem;
+}
+
+blockquote {
+  font-family: "Merriweather", Georgia, serif;
+  font-style: italic;
+  color: #333;
+  border-left: 4px solid #c8102e;
+  margin: 1.5rem 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+}
+
+.chart {
+  margin: 2rem 0;
+}
+
+.chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #eee;
+}
+
+.chart-narrow img {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.chart figcaption {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+.related {
+  border-top: 1px solid #ddd;
+  margin: 2.5rem 0 4rem;
+}
+
+.related ul {
+  margin-left: 1.25rem;
+}
+
+.related a {
+  color: #c8102e;
+}
+
+.related a:hover {
+  text-decoration: underline;
+}
+
+@media screen and (max-width: 39.9375em) {
+  .headline {
+    font-size: 1.9rem;
+  }
+}
