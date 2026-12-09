@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maryland's Main Crops by County</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="map-page">
+
+<div class="map-area">
+  <div id="map"></div>
+  <div id="crop-info">
+    <h3>Choose a county</h3>
+    <p>Click any county on the map to see its crop highlights.</p>
+    <p class="small">Crop highlights are a simplified guide, not a ranking or a complete inventory. Consult the linked USDA county table for exact acreage and farm counts.</p>
+  </div>
+</div>
+
+<script>
+var crops = {
+  "Allegany": ["Hay and forage", "Corn for grain", "Corn for silage", "Soybeans"],
+  "Anne Arundel": ["Corn for grain", "Hay and forage", "Soybeans", "Vegetables and nursery crops"],
+  "Baltimore": ["Corn for grain", "Hay and forage", "Soybeans", "Wheat and barley"],
+  "Baltimore City": ["Limited agricultural land; crop production is not a major countywide activity"],
+  "Calvert": ["Corn for grain", "Hay and forage", "Soybeans", "Wheat"],
+  "Caroline": ["Corn for grain", "Soybeans", "Wheat", "Barley", "Hay and forage"],
+  "Carroll": ["Corn for grain", "Hay and forage", "Soybeans", "Wheat and barley"],
+  "Cecil": ["Corn for grain", "Soybeans", "Wheat", "Barley", "Hay and forage"],
+  "Charles": ["Corn for grain", "Hay and forage", "Soybeans", "Wheat"],
+  "Dorchester": ["Corn for grain", "Soybeans", "Wheat", "Barley", "Hay and forage"],
+  "Frederick": ["Corn for grain", "Hay and forage", "Soybeans", "Wheat and barley"],
+  "Garrett": ["Hay and forage", "Corn for silage", "Corn for grain", "Soybeans"],
+  "Harford": ["Corn for grain", "Soybeans", "Hay and forage", "Wheat and barley"],
+  "Howard": ["Corn for grain", "Hay and forage", "Soybeans", "Wheat"],
+  "Kent": ["Corn for grain", "Soybeans", "Wheat", "Barley", "Hay and forage"],
+  "Montgomery": ["Corn for grain", "Hay and forage", "Soybeans", "Wheat", "Vegetables and nursery crops"],
+  "Prince George's": ["Corn for grain", "Hay and forage", "Soybeans", "Vegetables and nursery crops"],
+  "Queen Anne's": ["Corn for grain", "Soybeans", "Wheat", "Barley", "Hay and forage"],
+  "St. Mary's": ["Corn for grain", "Hay and forage", "Soybeans", "Wheat"],
+  "Somerset": ["Corn for grain", "Soybeans", "Wheat", "Hay and forage"],
+  "Talbot": ["Corn for grain", "Soybeans", "Wheat", "Barley", "Hay and forage"],
+  "Washington": ["Corn for grain", "Hay and forage", "Soybeans", "Wheat and barley"],
+  "Wicomico": ["Corn for grain", "Soybeans", "Wheat", "Barley", "Hay and forage"],
+  "Worcester": ["Corn for grain", "Soybeans", "Wheat", "Hay and forage", "Vegetables and melons"]
+};
+
+function initMap() {
+  var map = new google.maps.Map(document.getElementById('map'), {
+    center: { lat: 38.85, lng: -77.2 },
+    zoom: 7
+  });
+
+  fetch('https://raw.githubusercontent.com/plotly/datasets/master/geojson-counties-fips.json')
+    .then(function (response) { return response.json(); })
+    .then(function (data) {
+      var maryland = data.features.filter(function (county) {
+        return county.properties.STATE == '24';
+      });
+      map.data.addGeoJson({ type: 'FeatureCollection', features: maryland });
+
+      map.data.setStyle({ fillColor: '#62a875', fillOpacity: 0.8, strokeColor: '#286b42', strokeWeight: 1 });
+
+      map.data.addListener('click', function (event) {
+        var name = event.feature.getProperty('NAME');
+        if (event.feature.getProperty('LSAD') == 'city') {
+          name = name + ' City';
+        }
+
+        map.data.revertStyle();
+        map.data.overrideStyle(event.feature, { fillColor: '#ed8bb7', strokeColor: '#a72c68', strokeWeight: 3 });
+
+        document.getElementById('crop-info').innerHTML =
+          '<h3>' + name + '</h3>' +
+          '<p>Main crops and agricultural products highlighted for this county include:</p>' +
+          '<ul><li>' + crops[name].join('</li><li>') + '</li></ul>' +
+          '<p class="small">These are crop highlights, not a ranked list. Check the USDA Census table for county-level harvested acreage and farm counts. Some figures may be withheld to protect farm confidentiality.</p>';
+      });
+    });
+}
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCuoIPV5AmaW8SpYaYlIYoFglIGQRq9kjk&callback=initMap" async></script>
+</body>
+</html>
